@@ -109,7 +109,68 @@ const BASE_SCHEDULES = [
       { id: "sun-laundry", day: "sun", allDay: true, title: "Laundry", category: "home" },
     ],
   },
+  {
+    // Updated routine from your Dec 17 review: gym Mon PM / Tue AM / Fri PM + a flexible Wed & Thu,
+    // walking pad on Mon & Tue mornings and on Heather calls, Sunday walk.
+    from: "2026-12-21",
+    events: [
+      // ── MONDAY ──
+      { id: "mon-logon",   day: "mon", start: "09:00", end: "09:15", title: "Coffee & log on", category: "focus" },
+      { id: "mon-pad",     day: "mon", start: "09:15", end: "10:15", title: "Walking pad & work", category: "wellness" },
+      { id: "mon-geoff",   day: "mon", start: "10:00", end: "10:30", title: "Call with Geoff Clarke", category: "work", notes: "Weekly · he isn't always available" },
+      { id: "mon-jubala",  day: "mon", start: "10:45", end: "16:00", title: "Work from Jubala", category: "focus", location: "Jubala Coffee", notes: "Head home at 4:00" },
+      { id: "mon-gym",     day: "mon", start: "17:00", end: "18:15", title: "Gym", category: "gym" },
+      { id: "mon-grocery", day: "mon", start: "18:30", end: "19:00", title: "Grocery run", category: "home" },
+      { id: "mon-dinner",  day: "mon", start: "19:00", end: "19:45", title: "Dinner", category: "home" },
+
+      // ── TUESDAY ──
+      { id: "tue-gym-am",     day: "tue", start: "07:00", end: "08:00", title: "Gym", category: "gym" },
+      { id: "tue-logon",      day: "tue", start: "08:30", end: "08:45", title: "Coffee & log on", category: "focus" },
+      { id: "tue-ai-review",  day: "tue", start: "08:45", end: "09:00", title: "AI review with Geoff Clarke & Erik", category: "work" },
+      { id: "tue-pad",        day: "tue", start: "09:15", end: "10:15", title: "Walking pad & work", category: "wellness" },
+      { id: "tue-work-am",    day: "tue", start: "10:15", end: "12:00", title: "Work from home", category: "focus" },
+      { id: "tue-finance",    day: "tue", start: "12:00", end: "13:00", title: "MTG finance review with Karson & Eva", category: "work", notes: "Lunch meeting · 12 PM Eastern" },
+      { id: "tue-wfh-pm",     day: "tue", start: "13:00", end: "16:00", title: "Work from home (or Summer Moon)", category: "focus" },
+      { id: "tue-smallgroup", day: "tue", start: "18:30", end: "20:30", title: "Summit Church small group", category: "church", location: "Raleigh" },
+
+      // ── WEDNESDAY ──
+      { id: "wed-logon",      day: "wed", start: "09:00", end: "09:30", title: "Coffee & log on", category: "focus" },
+      { id: "wed-heather",    day: "wed", start: "09:30", end: "11:00", title: "Projects review with Heather + walking pad", category: "work" },
+      { id: "wed-work",       day: "wed", start: "11:00", end: "12:00", title: "Work from home", category: "focus" },
+      { id: "wed-therapy",    day: "wed", start: "12:00", end: "13:00", title: "Therapy", category: "wellness", location: "Virtual / online" },
+      { id: "wed-summermoon", day: "wed", start: "13:00", end: "16:00", title: "Work from Summer Moon", category: "focus", location: "Summer Moon Coffee", notes: "Head home at 4:00" },
+      { id: "wed-flex",       day: "wed", start: "17:00", end: "18:15", title: "Gym or social night", category: "gym", choose: ["gym", "social"], pair: "thu-flex" },
+
+      // ── THURSDAY ──
+      { id: "thu-logon",   day: "thu", start: "09:00", end: "09:30", title: "Coffee & log on", category: "focus" },
+      { id: "thu-work-am", day: "thu", start: "09:30", end: "12:00", title: "Work from home", category: "focus" },
+      { id: "thu-wfh-pm",  day: "thu", start: "13:00", end: "16:00", title: "Work from home (or coffee shop)", category: "focus" },
+      { id: "thu-heidi",   day: "thu", start: "14:00", end: "14:30", title: "AEO work with Heidi Dains", category: "work" },
+      { id: "thu-flex",    day: "thu", start: "17:00", end: "18:15", title: "Gym, social or walk", category: "gym", choose: ["gym", "social", "walk"], pair: "wed-flex" },
+
+      // ── FRIDAY ──
+      { id: "fri-finance", day: "fri", start: "08:00", end: "09:00", title: "MTG finance review with Karson & Eva", category: "work" },
+      { id: "fri-logon",   day: "fri", start: "09:00", end: "09:30", title: "Coffee & log on", category: "focus" },
+      { id: "fri-heather", day: "fri", start: "09:30", end: "11:00", title: "Projects review with Heather + walk", category: "work" },
+      { id: "fri-work",    day: "fri", start: "11:00", end: "16:00", title: "Work from home", category: "focus" },
+      { id: "fri-gym",     day: "fri", start: "17:00", end: "18:15", title: "Gym", category: "gym" },
+      { id: "fri-laundry", day: "fri", allDay: true, title: "Laundry", category: "home" },
+
+      // ── SUNDAY ──
+      { id: "sun-church",  day: "sun", start: "09:15", end: "10:45", title: "Church service", category: "church", location: "Summit Church · Capital Hills campus" },
+      { id: "sun-walk",    day: "sun", start: "14:00", end: "15:00", title: "Afternoon walk", category: "wellness" },
+      { id: "sun-laundry", day: "sun", allDay: true, title: "Laundry", category: "home" },
+    ],
+  },
 ];
+
+/* "Gym or social" slots: the choices offered, what each becomes, and the partner night's
+   automatic switch (picking Social on one night makes the other Gym, and vice versa). */
+const FLEX_CHOICES = {
+  gym:    { title: "Gym",          category: "gym",      other: "social" },
+  social: { title: "Social night", category: "social",   other: "gym" },
+  walk:   { title: "Evening walk", category: "wellness", other: null },
+};
 
 /* ONE-OFF EVENTS (specific dates, "YYYY-MM-DD")
    - replaces: [ids] hides those base events on that date only
@@ -141,9 +202,23 @@ const ONE_OFF_EVENTS = [
   { id: "fin-1120", date: "2026-11-20", start: "08:00", end: "09:00", title: "MTG finance review with Karson & Eva (tentative)", category: "work", notes: "Needs MTG input · Eva's cousin's wedding is this day; may move to Thu Nov 19", replaces: ["fri-finance"] },
   { id: "fin-1124", date: "2026-11-24", start: "12:00", end: "13:00", title: "MTG finance review with Karson & Eva (tentative)", category: "work", notes: "Thanksgiving week · up to MTG whether to meet", replaces: ["tue-finance"] },
   { id: "fin-skip-1127", date: "2026-11-27", cancel: true, replaces: ["fri-finance"] },   // skip: day after Thanksgiving
-  { id: "fin-1222", date: "2026-12-22", start: "12:00", end: "13:00", title: "MTG finance review with Karson & Eva (tentative)", category: "work", notes: "Tuesday before Christmas · up to MTG whether to meet", replaces: ["tue-finance"] },
+  { id: "fin-1222", date: "2026-12-22", allDay: true, title: "MTG finance review with Karson & Eva · time TBD", category: "work", notes: "Moving off noon (therapy) · new time to confirm", replaces: ["tue-finance"] },
   { id: "fin-skip-1225", date: "2026-12-25", cancel: true, replaces: ["fri-finance"] },   // skip: Christmas Day
   { id: "fin-1229", date: "2026-12-29", start: "19:30", end: "20:30", title: "MTG finance review with Karson & Eva (tentative)", category: "work", notes: "Evening make-up session to prep EoY, P&L statements, quarterly review docs · needs MTG input · end time TBD", replaces: ["tue-finance"] },
+
+  // ── December changes ──
+  { id: "call-1218", date: "2026-12-18", start: "13:30", end: "14:30", title: "Call", category: "work" },
+  { id: "therapy-1222", date: "2026-12-22", start: "12:00", end: "13:00", title: "Therapy", category: "wellness", location: "Virtual / online", notes: "Moved from Wed Dec 23" },
+  { id: "therapy-skip-1223", date: "2026-12-23", cancel: true, replaces: ["wed-therapy"] },
+  { id: "off-1224", date: "2026-12-24", allDay: true, title: "Christmas Eve · off work", category: "home",
+    replaces: ["thu-logon", "thu-work-am", "thu-wfh-pm", "thu-heidi", "emx6zymr9je41"] },
+  { id: "off-1225", date: "2026-12-25", allDay: true, title: "Christmas Day · off work", category: "home",
+    replaces: ["fri-finance", "fri-logon", "fri-heather", "fri-work", "fri-gym"] },
+  { id: "boston-1227", date: "2026-12-27", allDay: true, title: "Boston", category: "social", replaces: ["sun-walk", "sun-laundry"] },
+  { id: "boston-1228", date: "2026-12-28", allDay: true, title: "Boston · traveling home", category: "social", notes: "No work calls, gym or errands",
+    replaces: ["mon-logon", "mon-pad", "mon-geoff", "mon-jubala", "mon-gym", "mon-grocery", "mon-dinner"] },
+  { id: "off-0101", date: "2027-01-01", allDay: true, title: "New Year's Day · off work", category: "home",
+    replaces: ["fri-finance", "fri-logon", "fri-heather", "fri-work"] },
 
   // ── Work events ──
   { id: "tilt-debrief", date: "2026-11-05", start: "12:00", end: "13:00", title: "Michelle's team Tilt Debrief", category: "work" },
@@ -503,6 +578,10 @@ footer{height:calc(24px + env(safe-area-inset-bottom))}
 .lock-note{font-size:.76rem; color:var(--ink-soft); margin:12px 0 0; text-align:center}
 .sheet{max-height:92vh; overflow:auto; -webkit-overflow-scrolling:touch}
 .sheet-links{display:flex; justify-content:center; gap:28px; margin-top:16px}
+.flex-pick{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:18px; padding-top:14px; border-top:1px solid var(--line)}
+.flex-pick span{font-size:.64rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); width:100%}
+.flex-pick button{flex:1; border:1px solid var(--rose); background:var(--white); color:var(--rose); border-radius:999px; padding:10px 8px; font-weight:600; font-size:.78rem; cursor:pointer; white-space:nowrap}
+.flex-pick button.on{background:var(--rose); color:var(--white)}
 .sheet-links button{border:0; background:none; color:var(--rose); font-weight:600; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; padding:6px}
 .sheet-links button.danger{color:var(--ink-soft)}
 .repeat-note{font-size:.72rem; color:var(--ink-soft); letter-spacing:.04em}
@@ -864,6 +943,11 @@ function eventsForDate(key) {
     if (!o) return [e];
     if (o.deleted || (o.date && o.date !== key)) return [];
     return [{ ...e, ...o.fields }];
+  });
+  const choices = Store.getData("ev:choice", {});            // "Gym or social" picks, keyed "id@date"
+  list = list.map(e => {
+    const pick = e.choose && choices[e.overKey];
+    return pick && FLEX_CHOICES[pick] ? { ...e, title: FLEX_CHOICES[pick].title, category: FLEX_CHOICES[pick].category, picked: pick } : e;
   });
   for (const [k, o] of Object.entries(over)) {             // single days moved to this date
     const at = k.lastIndexOf("@"), id = k.slice(0, at), src = k.slice(at + 1);
@@ -1414,6 +1498,8 @@ function fillSheet() {
       ${e.location ? `<dt>Where</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.location)}" target="_blank" rel="noopener">${esc(e.location)}</a></dd>` : ""}
       ${e.notes ? `<dt>Notes</dt><dd>${esc(e.notes)}</dd>` : ""}
     </dl>
+    ${e.choose && !locked() ? `<div class="flex-pick"><span>This ${DAY_NAMES[(d.getDay() + 6) % 7]} is</span>
+      ${e.choose.map(k => `<button class="${e.picked === k ? "on" : ""}" data-pick="${k}">${FLEX_CHOICES[k].title}</button>`).join("")}</div>` : ""}
     <div class="sheet-actions">
       <button class="btn-done ${done ? "is-done" : ""}" id="sheetDone" ${locked() ? "disabled" : ""}>${done ? "Undo" : "Mark done"}</button>
       <button class="btn-close" id="sheetClose">Close</button>
@@ -1422,6 +1508,7 @@ function fillSheet() {
       : `<div class="sheet-links"><button id="sheetEdit">Edit</button><button id="sheetDelete" class="danger">Delete</button></div>`}`;
   $("#sheetClose").onclick = closeSheet;
   $("#sheetDone").onclick = () => { if (locked()) return; Store.setCheck(key, id, !done); render(); };
+  sheet.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => pickFlex(e, b.dataset.pick));
   if (!locked()) {
     $("#sheetEdit").onclick = () => { openEvent.mode = "edit"; fillSheet(); };
     $("#sheetDelete").onclick = () => {
@@ -1429,6 +1516,22 @@ function fillSheet() {
       if (confirm(`Delete “${e.title}”?`)) { deleteEvent(e, "one"); closeSheet(); }
     };
   }
+}
+
+// Pick what a "Gym or social" slot is this week; the partner night switches to the other option
+// unless you've already chosen something for it yourself.
+function pickFlex(e, pick) {
+  const all = JSON.parse(JSON.stringify(Store.getData("ev:choice", {})));
+  const auto = JSON.parse(JSON.stringify(Store.getData("ev:choiceAuto", {})));
+  all[e.overKey] = pick; delete auto[e.overKey];
+  const partner = e.pair && eventsForDate(keyOf(addDays(mondayOf(parseKey(e.date)), DAY_KEYS.indexOf(e.pair.slice(0, 3))))).find(x => x.id === e.pair);
+  const other = FLEX_CHOICES[pick].other;
+  if (partner && (!all[partner.overKey] || auto[partner.overKey])) {
+    if (other && partner.choose.includes(other)) { all[partner.overKey] = other; auto[partner.overKey] = true; }
+    else if (auto[partner.overKey]) { delete all[partner.overKey]; delete auto[partner.overKey]; }
+  }
+  Store.setData("ev:choice", all); Store.setData("ev:choiceAuto", auto);
+  render();
 }
 
 function fillForm(sheet, e) {
